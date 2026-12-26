@@ -1,63 +1,73 @@
 # 🖼️ Image2ASCII
 
-> ✨ Transform ordinary images into ASCII art using Python!
+Convert ordinary images into ASCII art directly in your terminal using Python.
 
-**Image2ASCII** is a Python project that converts digital images into ASCII art through pixel brightness analysis and character mapping.
+Image2ASCII processes an image, analyzes the brightness of its pixel regions, and replaces them with characters from a predefined brightness gradient (` .:-=+*#%`). The result is a text-based representation of the original image.
 
-It transforms an image into a grid of text characters, where each character represents the average brightness of a specific region of the original image.
+## ✨ Features
 
-Using a gradient of 9 characters (` .:-=+*#%`), the program recreates the visual structure of an image directly in the terminal. Darker areas are represented by denser characters, while brighter areas use lighter characters.
+- 📂 Load images in RGB format.
+- 🔢 Extract and process pixel data using NumPy.
+- 💡 Calculate average brightness for pixel regions.
+- 🔤 Map brightness values to ASCII characters.
+- 🎨 Customize character gradients and region sizes.
+- 🖥️ Display the generated ASCII image in the terminal.
 
-## ⚙️ How It Works
+## 🛠️ Installation
 
-The conversion process consists of 6 steps:
+**1. Clone the repository**
 
-1. 📂 **Image Loading** — Pillow loads the original image and converts it into RGB format.
+```bash
+git clone https://github.com/USERNAME/Image2ASCII.git
+cd Image2ASCII
+```
 
-2. 🔢 **Pixel Extraction** — NumPy converts image data into a multidimensional array, making pixel values accessible for processing.
+**2. Install dependencies**
 
-3. ✂️ **Image Segmentation** — The image is divided into smaller 8×8 pixel regions using the `square_size` parameter.
+```bash
+pip install pillow numpy
+```
 
-4. 💡 **Brightness Calculation** — NumPy's `mean()` function calculates the average brightness of each region. These values are stored in a 2D brightness grid.
+**3. Add your image**
 
-5. 🔤 **Character Mapping** — Each brightness value is mapped to one of the 9 characters in the ASCII gradient. Darker regions receive denser characters, while brighter regions receive lighter ones.
+Place your image inside the project directory and name it `image.jpeg`, or change the filename in the source code.
 
-6. 🖥️ **ASCII Rendering** — The generated characters are organized into rows and printed in the terminal, reconstructing the original image using text.
+**4. Run the project**
 
-## 📚 Libraries Used
+```bash
+python main.py
+```
 
-| Library | Purpose |
+## ⚙️ Main Code Aspects
+
+| Component | Description |
 |---|---|
-| **Pillow (PIL)** 🖼️ | Loading images and converting them into RGB format. |
-| **NumPy** 🔢 | Converting image data into arrays, extracting pixel regions, and calculating average brightness. |
-| **Matplotlib** 📊 | Imported for potential future visualization, but not currently used. |
+| `PIL.Image` | Loads the image and converts it into RGB format. |
+| `np.array()` | Converts image data into a multidimensional NumPy array. |
+| `square_size` | Defines the dimensions of each pixel region (8×8 by default). |
+| `np.mean()` | Calculates the average brightness of each region. |
+| `symbols` | Defines the characters used for brightness mapping. |
+| Character Mapping | Converts numerical brightness values into ASCII characters. |
+| `join()` | Combines characters and rows into the final ASCII image. |
 
-## 🛠️ Technologies & Concepts
+## 🎛️ Customization
 
-- 🐍 Python
-- 🖼️ Image Processing
-- 🔢 NumPy Arrays
-- 🎨 Pixel Manipulation
-- 💡 Brightness Analysis
-- 🔤 ASCII Character Mapping
-- ✂️ Image Segmentation
-- ➗ Mathematical Operations
+You can modify these variables to change the output:
 
-## 🎛️ Configuration
+```python
+symbols = " .:-=+*#%"
+square_size = 8
+```
 
-You can customize the conversion using two main parameters:
+- **Smaller `square_size`:** More image details and a larger ASCII output.
+- **Larger `square_size`:** Less detail and a smaller ASCII output.
+- **Different `symbols`:** Changes the visual appearance of the generated image.
 
-- `square_size = 8` — Controls the size of each pixel region. Smaller values preserve more image details, while larger values create a more simplified result.
-- `symbols = " .:-=+*#%"` — Defines the 9-character brightness gradient used to recreate the image.
+## 📚 Libraries
 
-## 🎯 Project Goal
-
-I built this project to explore the fundamentals of image processing and understand how digital images can be represented through numerical data.
-
-Instead of relying on an existing image-to-ASCII conversion library, I implemented the conversion algorithm myself — from loading images and extracting pixel data to calculating brightness, mapping characters, and rendering the final result in the terminal.
-
-**The goal was simple: understand how an image can be transformed into something entirely different using just pixels, mathematics, and characters.** 🚀
+- **Pillow** — Image loading and RGB conversion.
+- **NumPy** — Pixel extraction, array manipulation, and brightness calculations.
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the code!
+⭐ Feel free to explore, experiment, and improve the project!
